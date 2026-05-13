@@ -68,48 +68,13 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
-        const currentUri = editor.document.uri;
-
+        // 调用 VS Code 内置的“行内差异对比 (Inline Dirty Diff)”实现一块一块（Block-by-block）的 Review
+        // 在这种模式下，代码会弹出行内卡片，用户可以只撤销（Reject）自己不喜欢的差异块，保留想要的。
         try {
-            // 通过构建 git scheme 格式的 URI 对比内置的 Git HEAD
-            const gitUri = currentUri.with({
-                scheme: 'git',
-                path: currentUri.path,
-                query: JSON.stringify({
-                    path: currentUri.fsPath,
-                    ref: '~'
-                })
-            });
-            const title = `Diff: ${path.basename(currentUri.fsPath)} (Git ↔ Current)`;
-            await vscode.commands.executeCommand('vscode.diff', gitUri, currentUri, title);
-        } catch (err) {
-            // 如果不在 Git 仓库，或者出错，使用备份文件（Local Cache Diff 回退模式）
-            const workspaceFolders = vscode.workspace.workspaceFolders;
-            if (!workspaceFolders) {
-                vscode.window.showErrorMessage('CC Helper: 未找到工作区，无法比对。');
-                return;
-            }
-
-            const tempDir = path.join(workspaceFolders[0].uri.fsPath, '.vscode', '.cc_backup');
-            if (!fs.existsSync(tempDir)) {
-                vscode.window.showErrorMessage('CC Helper: 没有找到本地快照备份文件。');
-                return;
-            }
-
-            const fileName = path.basename(currentUri.fsPath);
-            const files = fs.readdirSync(tempDir).filter((f: string) => f.endsWith(`_${fileName}`));
-            if (files.length === 0) {
-                vscode.window.showInformationMessage('CC Helper: 此文件没有历史备份。');
-                return;
-            }
-
-            // 获取最新备份
-            files.sort();
-            const latestBackup = files[files.length - 1];
-            const backupUri = vscode.Uri.file(path.join(tempDir, latestBackup));
-
-            const title = `CC Review: ${fileName} (修改前 ↔ 修改后)`;
-            await vscode.commands.executeCommand('vscode.diff', backupUri, currentUri, title);
+            await vscode.commands.executeCommand('editor.action.dirtydiff.next');
+            vscode.window.showInformationMessage('🔍 已进入块级 Review 模式：请在行内视图中【接受(跳过)】或【回退(Reject)】修改。');
+        } catch (e) {
+            vscode.window.showWarningMessage('无法开启块级 Review，请确保项目在 Git 仓库中且有未提交改动。');
         }
     });
 
