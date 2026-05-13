@@ -55,7 +55,7 @@ export function activate(context: vscode.ExtensionContext) {
                 await vscode.commands.executeCommand('claude-vscode.sidebar.open').then(undefined, () => {});
                 await vscode.commands.executeCommand(config.get<string>('focusCommand') || 'claude-vscode.focus').then(undefined, () => {});
             }
-            vscode.window.showInformationMessage('🎯 上下文已完美发送并聚焦！');
+            // 成功时不打扰用户
         } catch (err) {
             vscode.window.showWarningMessage('CC Helper: 已尝试发送，请查看 Claude 面板。');
         }
@@ -72,7 +72,7 @@ export function activate(context: vscode.ExtensionContext) {
         // 在这种模式下，代码会弹出行内卡片，用户可以只撤销（Reject）自己不喜欢的差异块，保留想要的。
         try {
             await vscode.commands.executeCommand('editor.action.dirtydiff.next');
-            vscode.window.showInformationMessage('🔍 已进入块级 Review 模式：请在行内视图中【接受(跳过)】或【回退(Reject)】修改。');
+            // 成功时不打扰用户
         } catch (e) {
             vscode.window.showWarningMessage('无法开启块级 Review，请确保项目在 Git 仓库中且有未提交改动。');
         }
