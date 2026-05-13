@@ -1,0 +1,95 @@
+{
+  "name": "cc-helper",
+  "displayName": "Claude Code Helper",
+  "description": "Claude Code for VS Code 最佳伴侣组件，支持一键发送精准上下文及代码差异 Review",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ccHelper.sendToCC",
+        "title": "Send to CC (发送至 Claude Code)"
+      },
+      {
+        "command": "ccHelper.reviewChanges",
+        "title": "Review CC Changes (比对 Claude 修改)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "ccHelper.sendToCC",
+        "key": "ctrl+l",
+        "mac": "cmd+l",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "ccHelper.reviewChanges",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "ccHelper.sendToCC",
+          "group": "navigation"
+        },
+        {
+          "command": "ccHelper.reviewChanges",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CC Helper",
+      "properties": {
+        "ccHelper.focusCommand": {
+          "type": "string",
+          "default": "claude-vscode.focus",
+          "description": "激活官方 Claude Code 插件面板的命令 ID"
+        },
+        "ccHelper.promptTemplate": {
+          "type": "string",
+          "default": "${filePath}:${lineRange}",
+          "description": "发送给 Claude Code 的提示词模板。支持占位符：${filePath}, ${lineRange}, ${code}。"
+        },
+        "ccHelper.autoFocusPanel": {
+          "type": "boolean",
+          "default": true,
+          "description": "发送完上下文后，是否自动唤起并聚焦 Claude Code 插件面板"
+        },
+        "ccHelper.backupStrategy": {
+          "type": "string",
+          "enum": [
+            "always",
+            "smart",
+            "never"
+          ],
+          "default": "smart",
+          "description": "发送代码前的本地快照备份策略"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "@types/vscode": "^1.90.0",
+    "eslint": "^9.x.x",
+    "typescript": "^5.4.x"
+  }
+}
