@@ -2,11 +2,11 @@
   "name": "cc-helper",
   "displayName": "Claude Code Helper",
   "description": "Claude Code for VS Code 最佳伴侣组件，支持一键发送精准上下文及代码差异 Review",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publisher": "cc-helper-author",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/cc-help.git"
+    "url": "https://github.com/KH2120/cc-help.git"
   },
   "engines": {
     "vscode": "^1.90.0"
@@ -23,8 +23,8 @@
         "title": "Send to CC (发送至 Claude Code)"
       },
       {
-        "command": "ccHelper.reviewChanges",
-        "title": "Review CC Changes (比对 Claude 修改)"
+        "command": "ccHelper.sendFileToCC",
+        "title": "Send to CC (发送整个文件至 Claude Code)"
       }
     ],
     "keybindings": [
@@ -33,12 +33,6 @@
         "key": "ctrl+l",
         "mac": "cmd+l",
         "when": "editorTextFocus"
-      },
-      {
-        "command": "ccHelper.reviewChanges",
-        "key": "ctrl+shift+l",
-        "mac": "cmd+shift+l",
-        "when": "editorTextFocus"
       }
     ],
     "menus": {
@@ -46,9 +40,11 @@
         {
           "command": "ccHelper.sendToCC",
           "group": "navigation"
-        },
+        }
+      ],
+      "explorer/context": [
         {
-          "command": "ccHelper.reviewChanges",
+          "command": "ccHelper.sendFileToCC",
           "group": "navigation"
         }
       ]
@@ -70,16 +66,6 @@
           "type": "boolean",
           "default": true,
           "description": "发送完上下文后，是否自动唤起并聚焦 Claude Code 插件面板"
-        },
-        "ccHelper.backupStrategy": {
-          "type": "string",
-          "enum": [
-            "always",
-            "smart",
-            "never"
-          ],
-          "default": "smart",
-          "description": "发送代码前的本地快照备份策略"
         }
       }
     }
