@@ -3,6 +3,11 @@
   "displayName": "Claude Code Helper",
   "description": "Claude Code for VS Code 最佳伴侣组件，支持一键发送精准上下文及代码差异 Review",
   "version": "0.0.1",
+  "publisher": "cc-helper-author",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/cc-help.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
